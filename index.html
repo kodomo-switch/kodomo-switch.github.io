@@ -68,7 +68,7 @@
       .hero-inner { position: relative; max-width: 880px; margin: 0 auto; padding: 34px 16px 26px; }
       .hero-en {
         font-family: "Anton", "Noto Sans JP", sans-serif;
-        font-size: clamp(54px, 14vw, 108px);
+        font-size: clamp(38px, 10.6vw, 108px); white-space: nowrap;
         line-height: .96; letter-spacing: .01em;
         margin: 0 0 12px;
         background: linear-gradient(180deg, #fdf0ae 0%, #f3cd62 45%, #cf941f 72%, #f0c95c 100%);
@@ -76,8 +76,8 @@
         -webkit-text-fill-color: transparent; color: transparent;
       }
       .hero h1 {
-        font-size: clamp(17px, 4.6vw, 25px);
-        font-weight: 900; line-height: 1.4; letter-spacing: .03em; margin: 0 0 4px;
+        font-size: clamp(12.5px, 3.55vw, 25px); white-space: nowrap;
+        font-weight: 900; line-height: 1.4; letter-spacing: 0; margin: 0 0 4px;
       }
       .hero .sub {
         font-size: clamp(14px, 3.8vw, 17px); font-weight: 900; color: var(--gold);
@@ -193,8 +193,8 @@
       }
       .tab.active { background: linear-gradient(180deg, #f7d774, #dfa92e); border-color: var(--gold); color: #08182f; }
       .round-head { display: flex; align-items: baseline; gap: 10px; margin: 22px 0 10px; }
-      .round-head h3 { font-size: 17px; font-weight: 900; margin: 0; }
-      .round-head span { font-size: 13px; color: var(--ink-2); font-weight: 700; }
+      .round-head h3 { font-size: min(17px, 4.6vw); font-weight: 900; margin: 0; white-space: nowrap; }
+      .round-head span { font-size: min(13px, 3.4vw); color: var(--ink-2); font-weight: 700; white-space: nowrap; }
 
       /* ---------- 試合カード ---------- */
       .match {
@@ -220,12 +220,19 @@
       }
       .match-date.tbd { color: var(--warn-ink); background: var(--warn-bg); border-radius: 4px; padding: 1px 7px; font-size: 12.5px; }
       .teams { display: flex; align-items: center; gap: 10px; }
-      .teams .team { flex: 1; min-width: 0; font-size: 17px; font-weight: 900; line-height: 1.35; }
+      .teams .team { flex: 1; min-width: 0; font-size: min(17px, 4.4vw); font-weight: 900; line-height: 1.35; white-space: nowrap; }
       .teams .team.right { text-align: right; }
-      .teams .team .reg { display: block; font-size: 11.5px; font-weight: 500; color: var(--ink-3); }
+      .teams .team .reg { display: block; font-size: min(11.5px, 3vw); font-weight: 500; color: var(--ink-3); }
+      .teams .team .reg-line { display: block; white-space: nowrap; }
       .seed.a { color: var(--seed-a); font-weight: 900; }
       .seed.b { color: var(--seed-b); font-weight: 900; }
-      .teams .team.winner-ref { font-size: 14.5px; font-weight: 700; color: var(--ink-2); }
+      .teams .team.winner-ref { font-size: min(14.5px, 2.85vw); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+      .teams .team.slot-note { white-space: normal; font-size: 13px; }
+      .teams .vs.score { white-space: nowrap; }
+      .teams .team.won { color: var(--gold-bright); }
+      .teams .team.lost { opacity: .62; }
+      .result-line { white-space: nowrap; font-weight: 800; color: var(--gold-bright); margin-top: 2px; font-size: clamp(11px, 3.05vw, 15px); }
+      .when-line { display: block; white-space: nowrap; }
       .teams .vs {
         flex: none; font-family: "Anton", "Noto Sans JP", sans-serif;
         font-size: 22px; letter-spacing: .05em; line-height: 1.15;
@@ -338,7 +345,7 @@
       <footer>
         <p class="provider">提供：子どもスイッチ（Kodomo Switch）</p>
         <p>対戦カード・日程・グラウンド・キックオフ時刻は、2026年12月5日公表の公式組み合わせ表（第106回組合せ抽選会）に基づきます。3回戦の組み合わせはトーナメント表の構造からの予定表示です。</p>
-        <p>準々決勝の対戦カードは、2027年1月1日の3回戦後の再抽選で決まります。観戦の際は大会公式発表もあわせてご確認ください。</p>
+        <p>試合結果はMBS HANAZONO LIVE「大会組合せ表」で確認し、試合日の夜に反映します（2026年12月27日1回戦9試合を反映済み）。準々決勝の対戦カードは、2027年1月1日の3回戦後の再抽選で決まります。観戦の際は大会公式発表もあわせてご確認ください。</p>
       </footer>
     </div>
 
@@ -386,14 +393,14 @@
         ["R1-17","1回戦",17,"2026-12-28","坂出第一","九州学院","","12:20",V2],
         ["R1-18","1回戦",18,"2026-12-28","城東","朝明","","12:20",V3],
         ["R1-19","1回戦",19,"2026-12-28","高川学園","明和県央","","13:45",V1],
-        ["R2-01","2回戦",1,"2026-12-30","佐賀工業","1回戦第1試合の勝者","Aシード・佐賀工業の初戦","09:30",V1],
-        ["R2-02","2回戦",2,"2026-12-30","1回戦第2試合の勝者","1回戦第3試合の勝者","","09:30",V2],
-        ["R2-03","2回戦",3,"2026-12-30","桐蔭学園","1回戦第4試合の勝者","Aシード・桐蔭学園の初戦（4連覇を狙う本命の山）","09:30",V3],
-        ["R2-04","2回戦",4,"2026-12-30","1回戦第5試合の勝者","常翔学園","Bシード・常翔学園の初戦","10:45",V1],
-        ["R2-05","2回戦",5,"2026-12-30","國學院栃木","1回戦第6試合の勝者","Aシード・國學院栃木の初戦","10:45",V2],
-        ["R2-06","2回戦",6,"2026-12-30","1回戦第7試合の勝者","茗溪学園","Bシード・茗溪学園の初戦","10:45",V3],
-        ["R2-07","2回戦",7,"2026-12-30","東福岡","1回戦第8試合の勝者","Aシード・東福岡の初戦","12:00",V2],
-        ["R2-08","2回戦",8,"2026-12-30","1回戦第9試合の勝者","報徳学園","Bシード・報徳学園の初戦","12:00",V1],
+        ["R2-01","2回戦",1,"2026-12-30","佐賀工業","倉敷","Aシード・佐賀工業の初戦","09:30",V1],
+        ["R2-02","2回戦",2,"2026-12-30","聖光学院","高鍋","","09:30",V2],
+        ["R2-03","2回戦",3,"2026-12-30","桐蔭学園","石見智翠館","Aシード・桐蔭学園の初戦（4連覇を狙う本命の山）","09:30",V3],
+        ["R2-04","2回戦",4,"2026-12-30","日本航空石川","常翔学園","Bシード・常翔学園の初戦","10:45",V1],
+        ["R2-05","2回戦",5,"2026-12-30","國學院栃木","仙台育英","Aシード・國學院栃木の初戦","10:45",V2],
+        ["R2-06","2回戦",6,"2026-12-30","尾道","茗溪学園","Bシード・茗溪学園の初戦","10:45",V3],
+        ["R2-07","2回戦",7,"2026-12-30","東福岡","川越東","Aシード・東福岡の初戦","12:00",V2],
+        ["R2-08","2回戦",8,"2026-12-30","秋田工業","報徳学園","Bシード・報徳学園の初戦","12:00",V1],
         ["R2-09","2回戦",9,"2026-12-30","東海大大阪仰星","1回戦第10試合の勝者","Aシード・東海大大阪仰星の初戦","12:00",V3],
         ["R2-10","2回戦",10,"2026-12-30","1回戦第11試合の勝者","1回戦第12試合の勝者","","13:15",V1],
         ["R2-11","2回戦",11,"2026-12-30","大阪桐蔭","1回戦第13試合の勝者","Aシード・大阪桐蔭の初戦","13:15",V3],
@@ -414,8 +421,11 @@
       var schoolByName = {};
       SCHOOLS.forEach(function (s) { schoolByName[s[1]] = { no: s[0], name: s[1], region: s[2], seed: s[3], apps: s[4] }; });
       function appsText(sc) { return sc.apps === "初" ? "初出場" : "出場" + sc.apps + "回"; }
+      /* 試合結果（MBS公式・大会組合せ表で2026-12-27確認） [home得点, away得点] */
+      var RESULTS = {"R1-01":[17,24],"R1-02":[12,47],"R1-03":[24,7],"R1-04":[183,0],"R1-05":[5,63],"R1-06":[0,49],"R1-07":[45,5],"R1-08":[10,24],"R1-09":[0,50]};
       var matches = MATCHES.map(function (m) {
-        return { id: m[0], round: m[1], no: m[2], date: m[3], home: m[4], away: m[5], note: m[6], kickoff: m[7], venue: m[8] };
+        var r = RESULTS[m[0]];
+        return { id: m[0], round: m[1], no: m[2], date: m[3], home: m[4], away: m[5], note: m[6], kickoff: m[7], venue: m[8], homeScore: r ? r[0] : null, awayScore: r ? r[1] : null, winner: r ? (r[0] > r[1] ? m[4] : m[5]) : null };
       });
       function matchByRef(roundLabel, no) {
         for (var i = 0; i < matches.length; i++) {
@@ -450,19 +460,19 @@
       function dateHtml(m) {
         return '<span class="match-date">' + esc(fmtDate(m.date)) + "</span>";
       }
-      function sideHtml(side, alignRight) {
-        var cls = "team" + (alignRight ? " right" : "");
+      function sideHtml(side, alignRight, match) {
+        var cls = "team" + (alignRight ? " right" : "") + (match && match.winner ? (match.winner === side ? " won" : " lost") : "");
         if (isRef(side)) {
           return '<div class="' + cls + ' winner-ref">' + esc(side) + "</div>";
         }
         var sc = schoolByName[side];
-        var reg = sc ? '<span class="reg">' + esc(sc.region) + (sc.seed ? ' ・ <span class="seed ' + (sc.seed === "A" ? "a" : "b") + '">' + sc.seed + "シード</span>" : "") + " ・ " + esc(appsText(sc)) + "</span>" : "";
+        var reg = sc ? '<span class="reg"><span class="reg-line">' + esc(sc.region) + "代表</span>" + '<span class="reg-line">' + (sc.seed ? '<span class="seed ' + (sc.seed === "A" ? "a" : "b") + '">' + sc.seed + "シード</span>・" : "") + esc(appsText(sc)) + "</span></span>" : "";
         return '<div class="' + cls + '">' + esc(side) + reg + "</div>";
       }
       function matchCard(m) {
         var h = '<article class="match">';
         h += '<div class="match-top"><span class="match-no">' + esc(m.round) + " 第" + m.no + '試合</span>' + dateHtml(m) + "</div>";
-        h += '<div class="teams">' + sideHtml(m.home, false) + '<div class="vs">VS</div>' + sideHtml(m.away, true) + "</div>";
+        h += '<div class="teams">' + sideHtml(m.home, false, m) + (m.winner ? '<div class="vs score">' + m.homeScore + " – " + m.awayScore + "</div>" : '<div class="vs">VS</div>') + sideHtml(m.away, true, m) + "</div>";
         /* 勝者枠がある試合は、候補校を表示 */
         var cand = [];
         [m.home, m.away].forEach(function (side) {
@@ -547,7 +557,7 @@
         if (s.home) {
           h += '<div class="teams"><div class="team winner-ref">' + esc(s.home) + '</div><div class="vs">VS</div><div class="team winner-ref right">' + esc(s.away) + "</div></div>";
         } else {
-          h += '<div class="teams"><div class="team winner-ref">' + esc(s.slotNote) + "</div></div>";
+          h += '<div class="teams"><div class="team winner-ref slot-note">' + esc(s.slotNote) + "</div></div>";
         }
         h += '<div class="match-meta">';
         h += '<div><span class="k">時刻</span><span>' + esc(s.kickoff) + " キックオフ</span></div>";
@@ -622,7 +632,13 @@
         return null;
       }
       /* prevMatch の勝者が進む次の試合 */
-      function nextMatchOf(prev) {
+      function nextMatchOf(prev, name) {
+        if (prev.winner && prev.winner !== name) return null;
+        if (prev.winner === name) {
+          for (var j = 0; j < matches.length; j++) {
+            if (matches[j].date > prev.date && (matches[j].home === name || matches[j].away === name)) return matches[j];
+          }
+        }
         var ref = prev.round + "第" + prev.no + "試合の勝者";
         for (var i = 0; i < matches.length; i++) {
           if (matches[i].home === ref || matches[i].away === ref) return matches[i];
@@ -636,10 +652,10 @@
           return esc(opp) + '<span class="opp-note">' + esc(sc ? sc.region : "") + (sc && sc.seed ? ' ・ <span class="seed ' + (sc.seed === "A" ? "a" : "b") + '">' + sc.seed + "シード</span>" : "") + (sc ? " ・ " + esc(appsText(sc)) : "") + "</span>";
         }
         var list = possibleSchools(opp, 0);
-        return esc(opp) + '<span class="opp-note">勝ち上がってくるのは ' + list.map(esc).join(" か ") + " の勝者</span>";
+        return esc(opp) + '<span class="opp-note">' + list.map(esc).join(" か ") + " の勝者</span>";
       }
       function whenLine(m) {
-        return fmtDate(m.date) + " ・ " + m.kickoff + "キックオフ ・ " + m.venue;
+        return '<span class="when-line">' + esc(fmtDate(m.date) + " ・ " + m.kickoff + "キックオフ") + '</span><span class="when-line">' + esc(m.venue) + "</span>";
       }
       function selectSchool(name) {
         selected = name;
@@ -650,20 +666,23 @@
         if (sc.seed) h += '<span class="badge ' + (sc.seed === "A" ? "a" : "b") + '">' + sc.seed + "シード</span>";
         h += '<span class="meta">' + esc(sc.region) + "代表 ・ " + esc(appsText(sc)) + " ・ トーナメント表 " + sc.no + "番</span></div>";
         h += '<div class="path">';
-        var labels = ["初戦", "勝てば 2回戦", "勝てば 3回戦"];
         var m = firstMatchOf(name);
-        var step = 0;
+        var step = 0, prevWon = false, eliminated = false;
         while (m && step < 3) {
-          if (step > 0) h += '<div class="path-arrow">▼ 勝ち上がると</div>';
+          if (step > 0) h += '<div class="path-arrow">' + (prevWon ? "▼ 次の試合" : "▼ 勝ち上がると") + "</div>";
           var mySide = m.home === name || possibleSchools(m.home, 0).indexOf(name) !== -1 ? "home" : "away";
-          var label = step === 0 ? (m.round === "2回戦" ? "初戦（2回戦から登場）" : "初戦（1回戦）") : labels[step] + "（" + m.round + "）";
+          var label = step === 0 ? (m.round === "2回戦" ? "初戦（2回戦から登場）" : "初戦（1回戦）") : (prevWon ? m.round : "勝てば " + m.round);
           h += '<div class="path-step"><div class="path-label">' + esc(label) + '</div>';
           h += '<div class="vs-line">vs ' + opponentHtml(m, mySide) + "</div>";
-          h += '<div class="when">' + esc(whenLine(m)) + "</div></div>";
-          m = nextMatchOf(m);
+          h += '<div class="when">' + whenLine(m) + "</div>";
+          if (m.winner) h += '<div class="result-line">結果：' + esc(m.home) + " " + m.homeScore + " – " + m.awayScore + " " + esc(m.away) + (m.winner === name ? "（勝ち上がり）" : "（敗退）") + "</div>";
+          h += "</div>";
+          prevWon = m.winner === name;
+          if (m.winner && m.winner !== name) eliminated = true;
+          m = nextMatchOf(m, name);
           step++;
         }
-        h += '<div class="path-end">準々決勝（1月3日）以降の組み合わせは、2027年1月1日の3回戦後に再抽選で決定します。</div>';
+        if (!eliminated) h += '<div class="path-end">準々決勝（1月3日）以降の組み合わせは、2027年1月1日の3回戦後に再抽選で決定します。</div>';
         h += "</div>";
         detailEl.innerHTML = h;
         detailEl.classList.add("show");
