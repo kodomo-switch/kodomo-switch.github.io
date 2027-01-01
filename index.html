@@ -293,7 +293,7 @@
         <div class="cell"><b>1回戦</b><span>12/27・28</span><small>19試合</small></div>
         <div class="cell"><b>2回戦</b><span>12/30</span><small>16試合・シード校が登場</small></div>
         <div class="cell"><b>3回戦</b><span>1/1</span><small>8試合</small></div>
-        <div class="cell"><b>準々決勝</b><span>1/3</span><small>3回戦後に再抽選</small></div>
+        <div class="cell"><b>準々決勝</b><span>1/3</span><small>再抽選で決定</small></div>
         <div class="cell"><b>準決勝</b><span>1/5</span><small>2試合</small></div>
         <div class="cell"><b>決勝</b><span>1/7</span><small>花園ラグビー場</small></div>
       </div>
@@ -345,7 +345,7 @@
       <footer>
         <p class="provider">提供：子どもスイッチ（Kodomo Switch）</p>
         <p>対戦カード・日程・グラウンド・キックオフ時刻は、2026年12月5日公表の公式組み合わせ表（第106回組合せ抽選会）に基づきます。3回戦の組み合わせはトーナメント表の構造からの予定表示です。</p>
-        <p>試合結果はMBS HANAZONO LIVE「大会組合せ表」で確認し、試合日の夜に反映します（2026年12月30日2回戦16試合を反映済み）。準々決勝の対戦カードは、2027年1月1日の3回戦後の再抽選で決まります。観戦の際は大会公式発表もあわせてご確認ください。</p>
+        <p>試合結果はMBS HANAZONO LIVE「大会組合せ表」で確認し、試合日の夜に反映します（2027年1月1日3回戦8試合を反映済み）。準々決勝の対戦カードは、2027年1月1日の3回戦後の再抽選で決定しました。観戦の際は大会公式発表もあわせてご確認ください。</p>
       </footer>
     </div>
 
@@ -421,8 +421,8 @@
       var schoolByName = {};
       SCHOOLS.forEach(function (s) { schoolByName[s[1]] = { no: s[0], name: s[1], region: s[2], seed: s[3], apps: s[4] }; });
       function appsText(sc) { return sc.apps === "初" ? "初出場" : "出場" + sc.apps + "回"; }
-      /* 試合結果（MBS公式・大会組合せ表で2026-12-27・28・30確認） [home得点, away得点] */
-      var RESULTS = {"R1-01":[17,24],"R1-02":[12,47],"R1-03":[24,7],"R1-04":[183,0],"R1-05":[5,63],"R1-06":[0,49],"R1-07":[45,5],"R1-08":[10,24],"R1-09":[0,50],"R1-10":[5,58],"R1-11":[12,49],"R1-12":[10,36],"R1-13":[5,33],"R1-14":[0,48],"R1-15":[0,43],"R1-16":[31,8],"R1-17":[10,17],"R1-18":[34,7],"R1-19":[14,33],"R2-01":[43,5],"R2-02":[17,26],"R2-03":[45,7],"R2-04":[26,36],"R2-05":[59,5],"R2-06":[28,36],"R2-07":[104,0],"R2-08":[17,52],"R2-09":[28,12],"R2-10":[0,90],"R2-11":[28,0],"R2-12":[8,21],"R2-13":[98,0],"R2-14":[35,17],"R2-15":[5,32],"R2-16":[5,56]};
+      /* 試合結果（MBS公式・大会組合せ表で2026-12-27・28・30、2027-01-01確認） [home得点, away得点] */
+      var RESULTS = {"R1-01":[17,24],"R1-02":[12,47],"R1-03":[24,7],"R1-04":[183,0],"R1-05":[5,63],"R1-06":[0,49],"R1-07":[45,5],"R1-08":[10,24],"R1-09":[0,50],"R1-10":[5,58],"R1-11":[12,49],"R1-12":[10,36],"R1-13":[5,33],"R1-14":[0,48],"R1-15":[0,43],"R1-16":[31,8],"R1-17":[10,17],"R1-18":[34,7],"R1-19":[14,33],"R2-01":[43,5],"R2-02":[17,26],"R2-03":[45,7],"R2-04":[26,36],"R2-05":[59,5],"R2-06":[28,36],"R2-07":[104,0],"R2-08":[17,52],"R2-09":[28,12],"R2-10":[0,90],"R2-11":[28,0],"R2-12":[8,21],"R2-13":[98,0],"R2-14":[35,17],"R2-15":[5,32],"R2-16":[5,56],"R3-01":[12,7],"R3-02":[30,12],"R3-03":[17,28],"R3-04":[44,0],"R3-05":[26,19],"R3-06":[17,3],"R3-07":[24,0],"R3-08":[10,39]};
       var matches = MATCHES.map(function (m) {
         var r = RESULTS[m[0]];
         return { id: m[0], round: m[1], no: m[2], date: m[3], home: m[4], away: m[5], note: m[6], kickoff: m[7], venue: m[8], homeScore: r ? r[0] : null, awayScore: r ? r[1] : null, winner: r ? (r[0] > r[1] ? m[4] : m[5]) : null };
@@ -513,10 +513,14 @@
       function lateRoundsHtml() {
         var h = "";
         h += '<div class="round-head"><h3>準々決勝</h3><span>2027年1月3日（日）・全4試合</span></div>';
-        h += '<article class="match"><div class="match-note" style="margin-top:0">対戦カードは、2027年1月1日の3回戦後に再抽選で決定します。決まり次第このページを更新します。試合枠は公式組み合わせ表で確定しています。</div>';
-        h += '<div class="match-meta"><div><span class="k">時刻</span><span>第1試合 10:30 ／ 第2試合 11:55 ／ 第3試合 13:20 ／ 第4試合 14:45 キックオフ</span></div><div><span class="k">会場</span><span>' + esc(V1) + "（全4試合）</span></div></div></article>";
+        h += '<article class="match"><div class="match-note" style="margin-top:0">対戦カードは、2027年1月1日の3回戦後の再抽選で決定しました。</div>';
+        [["第1試合","10:30","大分東明","大阪桐蔭"],["第2試合","11:55","佐賀工業","天理"],["第3試合","13:20","茗溪学園","桐蔭学園"],["第4試合","14:45","東福岡","東海大大阪仰星"]].forEach(function(q){
+          h += '<div class="teams">' + sideHtml(q[2], false, null) + '<div class="vs">VS</div>' + sideHtml(q[3], true, null) + "</div>";
+          h += '<div class="match-meta"><div><span class="k">' + q[0] + '</span><span>' + q[1] + ' キックオフ</span></div></div>';
+        });
+        h += '<div class="match-meta"><div><span class="k">会場</span><span>' + esc(V1) + "（全4試合）</span></div></div></article>";
         h += '<div class="round-head"><h3>準決勝</h3><span>2027年1月5日（火）・全2試合</span></div>';
-        h += '<article class="match"><div class="match-note" style="margin-top:0">対戦カードは準々決勝の組み合わせ（再抽選）で決まります。試合枠は公式組み合わせ表で確定しています。</div>';
+        h += '<article class="match"><div class="match-note" style="margin-top:0">対戦カードは準々決勝の山の勝者同士です（準々決勝後の再抽選はありません）。試合枠は公式組み合わせ表で確定しています。</div>';
         h += '<div class="match-meta"><div><span class="k">時刻</span><span>第1試合 12:45 ／ 第2試合 14:30 キックオフ</span></div><div><span class="k">会場</span><span>' + esc(V1) + "（全2試合）</span></div></div></article>";
         h += '<div class="round-head"><h3>決勝</h3><span>2027年1月7日（木）</span></div>';
         h += '<article class="match"><div class="teams"><div class="team winner-ref">準決勝 第1試合の勝者</div><div class="vs">VS</div><div class="team winner-ref right">準決勝 第2試合の勝者</div></div>';
@@ -543,19 +547,19 @@
       ];
       /* 準々決勝以降の試合枠（すべて第1グラウンド・公式組み合わせ表で確定） */
       var LATE_SLOTS = [
-        { round: "準々決勝", no: 1, date: "2027-01-03", kickoff: "10:30", venue: V1, slotNote: "対戦カードは3回戦後の再抽選で決定" },
-        { round: "準々決勝", no: 2, date: "2027-01-03", kickoff: "11:55", venue: V1, slotNote: "対戦カードは3回戦後の再抽選で決定" },
-        { round: "準々決勝", no: 3, date: "2027-01-03", kickoff: "13:20", venue: V1, slotNote: "対戦カードは3回戦後の再抽選で決定" },
-        { round: "準々決勝", no: 4, date: "2027-01-03", kickoff: "14:45", venue: V1, slotNote: "対戦カードは3回戦後の再抽選で決定" },
-        { round: "準決勝", no: 1, date: "2027-01-05", kickoff: "12:45", venue: V1, slotNote: "対戦カードは準々決勝の組み合わせ（再抽選）で決定" },
-        { round: "準決勝", no: 2, date: "2027-01-05", kickoff: "14:30", venue: V1, slotNote: "対戦カードは準々決勝の組み合わせ（再抽選）で決定" },
+        { round: "準々決勝", no: 1, date: "2027-01-03", kickoff: "10:30", venue: V1, home: "大分東明", away: "大阪桐蔭" },
+        { round: "準々決勝", no: 2, date: "2027-01-03", kickoff: "11:55", venue: V1, home: "佐賀工業", away: "天理" },
+        { round: "準々決勝", no: 3, date: "2027-01-03", kickoff: "13:20", venue: V1, home: "茗溪学園", away: "桐蔭学園" },
+        { round: "準々決勝", no: 4, date: "2027-01-03", kickoff: "14:45", venue: V1, home: "東福岡", away: "東海大大阪仰星" },
+        { round: "準決勝", no: 1, date: "2027-01-05", kickoff: "12:45", venue: V1, slotNote: "準々決勝の山の勝者同士（再抽選なし）" },
+        { round: "準決勝", no: 2, date: "2027-01-05", kickoff: "14:30", venue: V1, slotNote: "準々決勝の山の勝者同士（再抽選なし）" },
         { round: "決勝", no: 1, date: "2027-01-07", kickoff: "14:00", venue: V1, home: "準決勝 第1試合の勝者", away: "準決勝 第2試合の勝者" }
       ];
       function slotCard(s) {
         var h = '<article class="match">';
         h += '<div class="match-top"><span class="match-no">' + esc(s.round) + " 第" + s.no + '試合</span>' + dateHtml(s) + "</div>";
         if (s.home) {
-          h += '<div class="teams"><div class="team winner-ref">' + esc(s.home) + '</div><div class="vs">VS</div><div class="team winner-ref right">' + esc(s.away) + "</div></div>";
+          h += '<div class="teams">' + (schoolByName[s.home] ? sideHtml(s.home, false, null) : '<div class="team winner-ref">' + esc(s.home) + "</div>") + '<div class="vs">VS</div>' + (schoolByName[s.away] ? sideHtml(s.away, true, null) : '<div class="team winner-ref right">' + esc(s.away) + "</div>") + "</div>";
         } else {
           h += '<div class="teams"><div class="team winner-ref slot-note">' + esc(s.slotNote) + "</div></div>";
         }
@@ -638,6 +642,11 @@
           for (var j = 0; j < matches.length; j++) {
             if (matches[j].date > prev.date && (matches[j].home === name || matches[j].away === name)) return matches[j];
           }
+          if (prev.round === "3回戦") {
+            for (var k = 0; k < LATE_SLOTS.length; k++) {
+              if (LATE_SLOTS[k].round === "準々決勝" && (LATE_SLOTS[k].home === name || LATE_SLOTS[k].away === name)) return LATE_SLOTS[k];
+            }
+          }
         }
         var ref = prev.round + "第" + prev.no + "試合の勝者";
         for (var i = 0; i < matches.length; i++) {
@@ -668,7 +677,7 @@
         h += '<div class="path">';
         var m = firstMatchOf(name);
         var step = 0, prevWon = false, eliminated = false;
-        while (m && step < 3) {
+        while (m && step < 4) {
           if (step > 0) h += '<div class="path-arrow">' + (prevWon ? "▼ 次の試合" : "▼ 勝ち上がると") + "</div>";
           var mySide = m.home === name || possibleSchools(m.home, 0).indexOf(name) !== -1 ? "home" : "away";
           var label = step === 0 ? (m.round === "2回戦" ? "初戦（2回戦から登場）" : "初戦（1回戦）") : (prevWon ? m.round : "勝てば " + m.round);
@@ -682,7 +691,7 @@
           m = nextMatchOf(m, name);
           step++;
         }
-        if (!eliminated) h += '<div class="path-end">準々決勝（1月3日）以降の組み合わせは、2027年1月1日の3回戦後に再抽選で決定します。</div>';
+        if (!eliminated) h += '<div class="path-end">準決勝（1月5日）は準々決勝の山の勝者同士の対戦です（準々決勝後の再抽選はありません）。</div>';
         h += "</div>";
         detailEl.innerHTML = h;
         detailEl.classList.add("show");
